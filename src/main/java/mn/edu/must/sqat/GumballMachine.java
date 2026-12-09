@@ -59,7 +59,7 @@ public class GumballMachine {
         if (state != State.READY) return false;
         gumballs--;
         dispensed++;
-        // Starter-ийн зориуд суулгасан алдаа: hasCoin энд false болохгүй орхигдсон.
+        hasCoin = false; // зоос зарцуулагдана: I3
         if (gumballs > 0) state = State.IDLE;
         else state = State.SOLD_OUT;
         return true;
