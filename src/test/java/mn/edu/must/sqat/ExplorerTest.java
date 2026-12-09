@@ -37,7 +37,7 @@ class ExplorerTest {
         if(shortest!=null) System.out.printf("Shortest counterexample: initial=%d; sequence=%s; invariant=%s%n",
                 shortest.initial(),shortest.sequence(),shortest.invariant());
         assertEquals(4095,checked,"Гүн 0-5, 3 эхлэлтэй бүх дарааллыг шалгах ёстой");
-        assertEquals(0,violations,"Starter кодын алдаа илэрсэн тул энэ шалгалт унах ёстой");
+        assertEquals(0,violations,"Шалгасан бүх дараалалд I1-I3 инвариантууд хадгалагдах ёстой");
     }
 
     private static void apply(GumballMachine m, Event e) {
