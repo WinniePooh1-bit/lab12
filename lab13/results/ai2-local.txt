@@ -1,0 +1,16 @@
+Python 3.13.5; pytest 9.0.2; pytest-cov 7.0.0
+
+tests_ai2/test_calc_second_pass.py .........FF..
+
+FAIL: test_lab_component_must_not_exceed_specification[41]
+Expected ValueError for lab=41, but no exception was raised.
+
+FAIL: test_lab_component_must_not_exceed_specification[50]
+Expected ValueError for lab=50, but no exception was raised.
+
+Coverage:
+calc.py  39 statements, 27 covered, 12 missing; 30 branches, 18 covered.
+Line coverage: 65.21739130434783%
+Branch coverage: 60.0%
+
+Result: 2 failed, 11 passed.
