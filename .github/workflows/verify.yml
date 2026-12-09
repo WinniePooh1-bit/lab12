@@ -41,7 +41,7 @@ jobs:
           code=$?
           set -e
           if [ $code -eq 0 ]; then echo "Checker unexpectedly passed against seeded bug"; exit 1; fi
-          grep -q "Shortest counterexample: initial=3; sequence=insertCoin -> turnCrank; invariant=I3" results/checker-bug.txt
+          grep -q "Shortest counterexample: initial=1; sequence=insertCoin -> turnCrank; invariant=I3" results/checker-bug.txt
           grep -q "Checked executions: 4095" results/checker-bug.txt
           grep -q "Invariant-violating executions:" results/checker-bug.txt
       - name: Commit checker and counterexample (C)
@@ -51,6 +51,22 @@ jobs:
           git push origin HEAD:main
       - name: Add regression test and prove it fails (D1)
         run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("src/test/java/mn/edu/must/sqat/GumballMachineTest.java")
+          s=p.read_text()
+          test='''
+              @Test void regression_insertCoinThenCrankClearsCoin() {
+                  GumballMachine m=new GumballMachine(1);
+                  assertTrue(m.insertCoin());
+                  assertTrue(m.turnCrank());
+                  assertFalse(m.hasCoin(), "Зоос бохь гаргахад зарцуулагдсан байх ёстой");
+                  assertEquals(GumballMachine.State.SOLD_OUT,m.getState());
+              }
+          '''
+          if "regression_insertCoinThenCrankClearsCoin" not in s:
+              p.write_text(s.rsplit("}",1)[0]+test+"\\n}\\n")
+          PY
           set +e
           mvn -Dtest=GumballMachineTest#regression_insertCoinThenCrankClearsCoin test > results/mvn-test-regression-red.txt 2>&1
           code=$?
