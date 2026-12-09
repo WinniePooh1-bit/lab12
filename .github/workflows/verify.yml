@@ -2,6 +2,8 @@ name: Lab12 FSM and bounded checker
 on:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/verify.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,7 +21,10 @@ jobs:
           java-version: '17'
           cache: maven
       - name: Record tool versions
-        run: { java -version 2>&1 | tee results/java-version.txt; mvn -version 2>&1 | tee results/mvn-version.txt; }
+        run: |
+          mkdir -p results
+          java -version 2>&1 | tee results/java-version.txt
+          mvn -version 2>&1 | tee results/mvn-version.txt
       - name: Verify model-based transition tests (B)
         run: |
           set +e
