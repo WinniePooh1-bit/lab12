@@ -70,12 +70,13 @@ jobs:
               }
           '''
           if "regression_insertCoinThenCrankClearsCoin" not in s:
-              p.write_text(s.rsplit("}",1)[0]+test+"\\n}\\n")
+              p.write_text(s.rsplit("}",1)[0]+test+"\n}\n")
           PY
           set +e
           mvn -Dtest=GumballMachineTest#regression_insertCoinThenCrankClearsCoin test > results/mvn-test-regression-red.txt 2>&1
           code=$?
           set -e
+          cat results/mvn-test-regression-red.txt
           if [ $code -eq 0 ]; then echo "Regression test should fail before source fix"; exit 1; fi
           grep -q "Failures: 1" results/mvn-test-regression-red.txt
           git add src/test/java/mn/edu/must/sqat/GumballMachineTest.java results/mvn-test-regression-red.txt
