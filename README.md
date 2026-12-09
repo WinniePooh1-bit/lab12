@@ -2,7 +2,9 @@
 
 **Оюутан:** М.Наранбат  
 **Код:** B242270801  
-**Java / Maven:** бодит хувилбарын гаралт `results/java-version.txt`, `results/mvn-version.txt` файлд хадгалагдана.
+**Java:** `openjdk version "17.0.21.1" 2026-11-17`  
+**Maven:** `Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)`  
+Бүрэн командын гаралт: `results/java-version.txt`, `results/mvn-version.txt`.
 
 ## А хэсэг — FSM загвар
 
@@ -13,19 +15,17 @@ stateDiagram-v2
     IDLE --> READY : insertCoin / true
     IDLE --> IDLE : ejectCoin / false
     IDLE --> IDLE : turnCrank / false
-    IDLE --> IDLE : refill(n<=0) / false
     IDLE --> IDLE : refill(n>0) / нэмнэ
     READY --> READY : insertCoin / false
     READY --> IDLE : ejectCoin / true, coin буцаана
     READY --> IDLE : turnCrank [gumballs>1] / true, нэг бохь гаргана
     READY --> SOLD_OUT : turnCrank [gumballs==1] / true, сүүлийн бохь гаргана
     READY --> READY : refill(n>0) / нэмнэ
-    READY --> READY : refill(n<=0) / false
     SOLD_OUT --> SOLD_OUT : insertCoin / false, зоос буцаана
     SOLD_OUT --> SOLD_OUT : ejectCoin / false
     SOLD_OUT --> SOLD_OUT : turnCrank / false
-    SOLD_OUT --> SOLD_OUT : refill(n<=0) / false
     SOLD_OUT --> IDLE : refill(n>0) / нэмнэ
+    note right of IDLE : refill(n<=0) бүх төлөвт өөрчлөлтгүй (false)
 ```
 
 Хүснэгтэд 13 шилжилтийн ангиллыг тусад нь авч үзсэн: IDLE 4, READY 5 (turnCrank-ийн хоёр guard тусдаа), SOLD_OUT 4. `refill(n<=0)` нь бүх төлөвт өөрчлөлтгүй бөгөөд хүснэгтэд тайлбарлагдсан.
