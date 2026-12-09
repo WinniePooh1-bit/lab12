@@ -1,0 +1,34 @@
+name: Lab12 clean clone verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/clean-clone.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean-clone:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone repository into a fresh directory
+        run: git clone https://github.com/WinniePooh1-bit/lab12.git /tmp/lab12-clean
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Run clean Maven build from fresh clone
+        run: |
+          cd /tmp/lab12-clean
+          mvn clean test 2>&1 | tee /tmp/mvn-test-clean-clone.txt
+          grep -q "Tests run: 18, Failures: 0, Errors: 0, Skipped: 0" /tmp/mvn-test-clean-clone.txt
+          grep -q "BUILD SUCCESS" /tmp/mvn-test-clean-clone.txt
+      - name: Commit fresh-clone evidence
+        run: |
+          cp /tmp/mvn-test-clean-clone.txt "$GITHUB_WORKSPACE/results/mvn-test-clean-clone.txt"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/mvn-test-clean-clone.txt
+          git commit -m "D2: verify final project from a fresh clone"
+          git push origin HEAD:main
