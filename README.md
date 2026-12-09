@@ -51,6 +51,7 @@ stateDiagram-v2
 Нэмэлтээр initial state-ийн хоёр тест болон `refill(0/-1)` no-op тест бий.
 
 **Юу батлав:** тестүүд нь тодорхойлсон 13 шилжилт тус бүрийг бие даан ажиллуулж, тухайн event-ийн үр дүн болон үндсэн төлөв/үлдэгдлийг батална. **Юу баталж чадахгүй:** тестийн сонгосон замаар дайраагүй бүх боломжит event дараалалд I1–I3 үргэлж үнэн гэдгийг дангаараа нотлохгүй. B-ийн бодит Maven summary: <!-- B-SUMMARY -->
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
 
 ## C хэсэг — Bounded model checker
 
@@ -58,19 +59,25 @@ stateDiagram-v2
 
 Starter хувилбарын бодит checker үр дүн:
 - Тоо: <!-- C-COUNT -->
+Checked executions: 4095
 - Зөрчилтэй дараалал: <!-- C-VIOLATIONS -->
+Invariant-violating executions: 690
 - Хамгийн богино сөрөг жишээ: <!-- C-COUNTEREXAMPLE -->
+Shortest counterexample: initial=1; sequence=insertCoin -> turnCrank; invariant=I3
 
 B хэсгийн тестүүд turnCrank-ийн дараа state, gumballs, dispensed-ийг шалгасан боловч `hasCoin`-ийг шууд assert хийгээгүй тул нууц I3 зөрчлийг алдсан. Checker нь төлөвийн эцсийн утгуудыг I1–I3-тай харьцуулснаар илрүүлнэ.
 
 ## D хэсэг — Регресс ба засвар
 
 D1 үед checker-ийн counterexample-ийг тусдаа JUnit regression test болгож нэмээд source-ийг өөрчлөхөөс өмнө улаан болохыг шалгана. D1 red summary: <!-- D-RED -->
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
 
 D2 үед `turnCrank()` дотор бохь гарсны дараа `hasCoin=false` болгоно. Энэ нь зоос зарцуулагдсан гэдгийг төлөвийн өөрчлөлттэй уялдуулж I3-ыг сэргээнэ. Source-ийн өөрчлөлт зөвхөн D2 commit-д хийгдэнэ.
 
-Засварын дараах checker: <!-- D-CLEAN -->  
+Засварын дараах checker: <!-- D-CLEAN -->
+Checked executions: 4095  
 Эцсийн бүх тест: <!-- D-FINAL -->
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
 
 **“Гүн 5-д зөрчилгүй” гэдэг нь бүрэн алдаагүй гэсэн баталгаа биш.** Энэ нь зөвхөн сонгосон дөрвөн event, гурван эхлэлийн бохь, 0–5 хүртэлх хязгаарлагдмал урттай бүх дараалалд шалгасан гэсэн үг. Гүн 5-аас урт дараалал, өөр event/өгөгдлийн хүрээ болон загварт тусгагдаагүй шинжүүд энэ баталгааны гадна үлдэнэ.
 
