@@ -1,0 +1,11 @@
+{
+  "python": "3.13.5",
+  "pytest": "9.0.2",
+  "pytest_cov": "7.0.0",
+  "covered_lines": 27,
+  "num_statements": 39,
+  "line_coverage_percent": 65.21739130434783,
+  "covered_branches": 18,
+  "num_branches": 30,
+  "branch_coverage_percent": 60.0
+}
