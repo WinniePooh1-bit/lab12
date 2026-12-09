@@ -94,4 +94,5 @@ mvn clean test
 mvn -Dtest=ExplorerTest test
 ```
 
+**Цэвэр clone шалгалт:** GitHub Actions тусдаа шинэ хавтас руу public repository-г дахин clone хийж `mvn clean test` ажиллуулсан. Бодит гаралт `results/mvn-test-clean-clone.txt` файлд хадгалагдсан бөгөөд 18 тест бүгд амжилттай.  
 **Git commit-ийн дараалал:** Starter → A → B → C → D1 → D2. Тестийн гаралтын файл бүр тухайн үеийн бодит Maven ажиллуулалтаас үүснэ.
