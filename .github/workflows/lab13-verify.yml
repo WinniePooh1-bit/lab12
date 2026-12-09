@@ -1,0 +1,121 @@
+name: Lab 13 - automatic test generation
+
+on:
+  push:
+    branches: [lab13]
+    paths:
+      - 'lab13/**'
+      - '.github/workflows/lab13-verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-compare:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout lab13 branch
+        uses: actions/checkout@v4
+        with:
+          ref: lab13
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: lab13/requirements.txt
+
+      - name: Install required tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r lab13/requirements.txt
+
+      - name: Record environment
+        run: |
+          cd lab13
+          mkdir -p results tests_pynguin
+          python --version > results/python-version.txt
+          python -m pip show pynguin hypothesis pytest pytest-cov > results/tool-versions.txt
+
+      - name: Generate tests with Pynguin
+        run: |
+          cd lab13
+          PYNGUIN_DANGER_AWARE=1 pynguin \
+            --project-path . \
+            --module-name calc \
+            --output-path tests_pynguin \
+            --maximum-search-time 120 \
+            2>&1 | tee results/pynguin-generation.txt
+
+      - name: Run Pynguin suite and measure coverage
+        run: |
+          cd lab13
+          pytest tests_pynguin -q 2>&1 | tee results/pynguin-tests.txt
+          pytest tests_pynguin --cov=calc --cov-report=term-missing \
+            --cov-report=json:results/pynguin-coverage.json --cov-branch \
+            2>&1 | tee results/pynguin-coverage.txt
+
+      - name: Run Hypothesis properties (one seeded failure expected)
+        shell: bash
+        run: |
+          cd lab13
+          set +e
+          pytest tests_hypothesis --cov=calc --cov-report=term-missing \
+            --cov-report=json:results/hypothesis-coverage.json --cov-branch \
+            2>&1 | tee results/hypothesis-coverage.txt
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "$status" > results/hypothesis-exit-code.txt
+          if [ "$status" -ne 1 ]; then
+            echo "Expected Hypothesis to expose the seeded defect; pytest exit code was $status" >&2
+            exit 1
+          fi
+          grep -q "Falsifying example" results/hypothesis-coverage.txt
+          grep -q "test_total_score_rejects_lab_outside_0_to_40" results/hypothesis-coverage.txt
+
+      - name: Run AI 1 suite (one seeded failure expected)
+        shell: bash
+        run: |
+          cd lab13
+          set +e
+          pytest tests_ai1 --cov=calc --cov-report=term-missing \
+            --cov-report=json:results/ai1-coverage.json --cov-branch \
+            2>&1 | tee results/ai1-coverage.txt
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "$status" > results/ai1-exit-code.txt
+          if [ "$status" -ne 1 ]; then
+            echo "Expected AI 1 to expose the seeded defect; pytest exit code was $status" >&2
+            exit 1
+          fi
+          grep -q "DID NOT RAISE" results/ai1-coverage.txt
+
+      - name: Run AI 2 suite (two seeded failures expected)
+        shell: bash
+        run: |
+          cd lab13
+          set +e
+          pytest tests_ai2 --cov=calc --cov-report=term-missing \
+            --cov-report=json:results/ai2-coverage.json --cov-branch \
+            2>&1 | tee results/ai2-coverage.txt
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "$status" > results/ai2-exit-code.txt
+          if [ "$status" -ne 1 ]; then
+            echo "Expected AI 2 to expose the seeded defect; pytest exit code was $status" >&2
+            exit 1
+          fi
+          grep -q "DID NOT RAISE" results/ai2-coverage.txt
+
+      - name: Save generated tests and actual logs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab13/tests_pynguin lab13/results
+          if ! git diff --cached --quiet; then
+            git commit -m "A-C: save generated tests and measured results"
+            git push origin HEAD:lab13
+          fi
