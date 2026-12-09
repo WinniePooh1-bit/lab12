@@ -101,4 +101,13 @@ class GumballMachineTest {
         assertEquals(2,m.getGumballs());
         assertEquals(GumballMachine.State.IDLE,m.getState());
     }
+
+    @Test void regression_insertCoinThenCrankClearsCoin() {
+        GumballMachine m=new GumballMachine(1);
+        assertTrue(m.insertCoin());
+        assertTrue(m.turnCrank());
+        assertFalse(m.hasCoin(), "Зоос бохь гаргахад зарцуулагдсан байх ёстой");
+        assertEquals(GumballMachine.State.SOLD_OUT,m.getState());
+    }
+
 }
