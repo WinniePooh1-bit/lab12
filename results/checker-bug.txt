@@ -27,8 +27,8 @@
 Checked executions: 4095
 Invariant-violating executions: 690
 Shortest counterexample: initial=1; sequence=insertCoin -> turnCrank; invariant=I3
-[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.056 s <<< FAILURE! -- in mn.edu.must.sqat.ExplorerTest
-[ERROR] mn.edu.must.sqat.ExplorerTest.boundedSearchFindsSeededInvariantViolation -- Time elapsed: 0.035 s <<< FAILURE!
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.055 s <<< FAILURE! -- in mn.edu.must.sqat.ExplorerTest
+[ERROR] mn.edu.must.sqat.ExplorerTest.boundedSearchFindsSeededInvariantViolation -- Time elapsed: 0.037 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Starter кодын алдаа илэрсэн тул энэ шалгалт унах ёстой ==> expected: <0> but was: <690>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -51,8 +51,8 @@ org.opentest4j.AssertionFailedError: Starter кодын алдаа илэрсэ�
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  1.194 s
-[INFO] Finished at: 2026-12-09T10:33:36Z
+[INFO] Total time:  1.076 s
+[INFO] Finished at: 2026-12-09T10:34:30Z
 [INFO] ------------------------------------------------------------------------
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project lab12-fsm: There are test failures.
 [ERROR] 
