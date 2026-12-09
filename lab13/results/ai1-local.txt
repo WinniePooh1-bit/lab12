@@ -1,0 +1,13 @@
+Python 3.13.5; pytest 9.0.2; pytest-cov 7.0.0
+
+tests_ai1/test_calc_chatgpt.py .................F
+
+FAIL: test_total_score_rejects_lab_score_above_forty
+Expected ValueError for calc.total_score(0, 41, 0, 0, 0), but no exception was raised.
+
+Coverage:
+calc.py  39 statements, 33 covered, 6 missing; 30 branches, 24 covered.
+Line coverage: 82.6086956521739%
+Branch coverage: 80.0%
+
+Result: 1 failed, 17 passed.
