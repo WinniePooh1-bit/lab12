@@ -1,4 +1,5 @@
 name: Lab12 clean clone verification
+# This job checks the current main branch from a new checkout and a separate clone.
 on:
   push:
     branches: [main]
