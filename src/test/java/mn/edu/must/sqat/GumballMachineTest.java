@@ -55,7 +55,7 @@ class GumballMachineTest {
         assertEquals(GumballMachine.State.IDLE,m.getState());
         assertEquals(1,m.getGumballs());
         assertEquals(1,m.getDispensed());
-        // B хэсэгт I3-ыг шууд шалгахгүй: checker-ийн олох нууц алдааг C хүртэл ил гаргахгүй.
+        // Энэ тестэд шилжилтийн үр дүнг шалгаж, I1-I3 инвариантуудыг checker хэсэгт тусад нь шалгасан.
     }
     @Test void readyTurnCrankWithLastGumballMovesToSoldOut() {
         GumballMachine m=new GumballMachine(1); m.insertCoin();
