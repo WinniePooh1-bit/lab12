@@ -53,8 +53,8 @@ jobs:
       - name: Run Pynguin suite and measure coverage
         run: |
           cd lab13
-          pytest tests_pynguin -q 2>&1 | tee results/pynguin-tests.txt
-          pytest tests_pynguin --cov=calc --cov-report=term-missing \
+          PYTHONPATH=. pytest tests_pynguin -q 2>&1 | tee results/pynguin-tests.txt
+          PYTHONPATH=. pytest tests_pynguin --cov=calc --cov-report=term-missing \
             --cov-report=json:results/pynguin-coverage.json --cov-branch \
             2>&1 | tee results/pynguin-coverage.txt
 
@@ -63,7 +63,7 @@ jobs:
         run: |
           cd lab13
           set +e
-          pytest tests_hypothesis --cov=calc --cov-report=term-missing \
+          PYTHONPATH=. pytest tests_hypothesis --cov=calc --cov-report=term-missing \
             --cov-report=json:results/hypothesis-coverage.json --cov-branch \
             2>&1 | tee results/hypothesis-coverage.txt
           status=${PIPESTATUS[0]}
@@ -81,7 +81,7 @@ jobs:
         run: |
           cd lab13
           set +e
-          pytest tests_ai1 --cov=calc --cov-report=term-missing \
+          PYTHONPATH=. pytest tests_ai1 --cov=calc --cov-report=term-missing \
             --cov-report=json:results/ai1-coverage.json --cov-branch \
             2>&1 | tee results/ai1-coverage.txt
           status=${PIPESTATUS[0]}
@@ -98,7 +98,7 @@ jobs:
         run: |
           cd lab13
           set +e
-          pytest tests_ai2 --cov=calc --cov-report=term-missing \
+          PYTHONPATH=. pytest tests_ai2 --cov=calc --cov-report=term-missing \
             --cov-report=json:results/ai2-coverage.json --cov-branch \
             2>&1 | tee results/ai2-coverage.txt
           status=${PIPESTATUS[0]}
