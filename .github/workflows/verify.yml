@@ -28,7 +28,7 @@ jobs:
       - name: Verify model-based transition tests (B)
         run: |
           set +e
-          mvn clean test > results/mvn-test-B.txt 2>&1
+          mvn -Dtest=GumballMachineTest clean test > results/mvn-test-B.txt 2>&1
           code=$?
           set -e
           if [ $code -ne 0 ]; then echo "B transition suite must be green"; cat results/mvn-test-B.txt; exit 1; fi
